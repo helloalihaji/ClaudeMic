@@ -79,7 +79,7 @@ private struct OnboardingContentView: View {
         VStack(alignment: .leading, spacing: 0) {
             // Header
             VStack(alignment: .leading, spacing: 4) {
-                Text("ClaudeFlow")
+                Text("ClaudeMic")
                     .font(.system(size: 18, weight: .semibold))
                     .tracking(-0.2)
                 Text("Voice dictation anywhere, powered by Claude Desktop.")
@@ -160,7 +160,7 @@ private struct OnboardingContentView: View {
                         tone: model.claudeStatus.isReady ? .good : (model.claudeStatus == .needsAccessibility ? .neutral : .warn)
                     )
                 }
-                Text("ClaudeFlow triggers Claude's built-in dictation silently in the background.")
+                Text("ClaudeMic triggers Claude's built-in dictation silently in the background.")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -260,7 +260,7 @@ final class OnboardingController: NSObject, NSWindowDelegate {
         let hosting = NSHostingController(rootView: contentView)
         hosting.sizingOptions = [.preferredContentSize]
         let window = OnboardingWindow(contentViewController: hosting)
-        window.title = "ClaudeFlow"
+        window.title = "ClaudeMic"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.styleMask = [.titled, .closable]

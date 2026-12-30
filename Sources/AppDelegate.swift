@@ -155,7 +155,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         let config = NSImage.SymbolConfiguration(pointSize: 13.5, weight: .medium)
-        let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: "ClaudeFlow")?
+        let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: "ClaudeMic")?
             .withSymbolConfiguration(config)
         image?.isTemplate = !state.isActiveRecording
         button.image = image
@@ -283,7 +283,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
-        let quitItem = NSMenuItem(title: "Quit ClaudeFlow", action: #selector(quitApp), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: "Quit ClaudeMic", action: #selector(quitApp), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
     }
@@ -367,7 +367,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let report = coordinator.claudeBridge.inspectDiagnosticReport()
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "ClaudeFlow UI Diagnostics"
+        alert.messageText = "ClaudeMic UI Diagnostics"
         alert.informativeText = report
         alert.addButton(withTitle: "OK")
         alert.addButton(withTitle: "Copy Report")

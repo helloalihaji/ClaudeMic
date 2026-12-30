@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="${0:A:h}"
-APP_NAME="ClaudeFlow"
+APP_NAME="ClaudeMic"
 BUNDLE_ID="${CLAUDEFLOW_BUNDLE_ID:-dev.claudeflow.app}"
 SIGN_IDENTITY="${CLAUDEFLOW_SIGN_IDENTITY:-ClaudeFlow Local Dev}"
 LOGIN_KEYCHAIN="$HOME/Library/Keychains/login.keychain-db"
@@ -101,6 +101,7 @@ swiftc \
     -o "$BUILD_APP/Contents/MacOS/$APP_NAME"
 
 cp "$SCRIPT_DIR/Resources/Info.plist" "$BUILD_APP/Contents/Info.plist"
+cp "$SCRIPT_DIR/Resources/AppIcon.icns" "$BUILD_APP/Contents/Resources/AppIcon.icns"
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$BUILD_APP/Contents/Info.plist"
 
 if [[ "$USE_ADHOC" == false ]] && ensure_local_signing_cert; then
@@ -115,9 +116,10 @@ mkdir -p "$INSTALL_DIR" "$LAUNCH_AGENTS_DIR"
 
 # Cleanly stop any previous instance
 launchctl bootout "gui/$USER_UID/$BUNDLE_ID" 2>/dev/null || true
+pkill -x "ClaudeFlow" 2>/dev/null || true
 pkill -x "$APP_NAME" 2>/dev/null || true
 
-rm -rf "$INSTALL_APP"
+rm -rf "$INSTALL_APP" "$INSTALL_DIR/ClaudeFlow.app" "$SCRIPT_DIR/build/ClaudeFlow.app"
 cp -R "$BUILD_APP" "$INSTALL_APP"
 
 if [[ "$RESET_PERMISSIONS" == true ]]; then
